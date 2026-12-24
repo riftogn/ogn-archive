@@ -2242,6 +2242,20 @@ q.addEventListener("input", render);
 render();
 updateBarShadow();
 
+/* 카드 수량 스테퍼 (1 ~ 99) */
+grid.addEventListener("click", function(e) {
+  var qb = e.target.closest(".qty-btn");
+  if (!qb || qb.disabled) return;
+  var row = qb.closest(".qty-row");
+  if (!row) return;
+  var valEl = row.querySelector(".qty-val");
+  var current = parseInt(valEl.textContent, 10) || 1;
+  var act = qb.getAttribute("data-qty-act");
+  if (act === "plus" && current < 99) current++;
+  if (act === "minus" && current > 1) current--;
+  valEl.textContent = String(current);
+});
+
 /* ===== 실시간 시계 & 상담 가능 상태 배지 ===== */
 (function() {
   var clockEl = document.getElementById("live-clock");
