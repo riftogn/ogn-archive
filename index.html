@@ -471,18 +471,24 @@ body::before {
   position: relative;
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background-color 0.15s;
 }
-.card:hover, .card:focus-within {
-  transform: translateY(-6px) scale(1.03);
-  border-color: transparent;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22), 0 0 22px color-mix(in srgb, var(--brass) 55%, transparent);
-  background: color-mix(in srgb, var(--brass) 14%, var(--surface));
-  z-index: 1;
-}
-.card:hover .name, .card:focus-within .name {
-  text-decoration: underline;
-  text-decoration-color: var(--brass);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .card:hover, .card:focus-within {
+    transform: translateY(-6px) scale(1.03);
+    border-color: transparent;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22), 0 0 22px color-mix(in srgb, var(--brass) 55%, transparent);
+    background: color-mix(in srgb, var(--brass) 14%, var(--surface));
+    z-index: 1;
+  }
+  .card:hover .name, .card:focus-within .name {
+    text-decoration: underline;
+    text-decoration-color: var(--brass);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .card:hover::after, .card:focus-within::after {
+    opacity: 1;
+    animation: shine 1.3s linear infinite;
+  }
 }
 .card::after {
   content: "";
@@ -494,16 +500,12 @@ body::before {
   background-size: 250% 100%;
   background-position: 150% 0;
 }
-.card:hover::after, .card:focus-within::after {
-  opacity: 1;
-  animation: shine 1.3s linear infinite;
-}
 @keyframes shine {
   from { background-position: 150% 0; }
   to { background-position: -50% 0; }
 }
 
-/* Holographic Foil Badge (OGN-001 ~ OGN-006, OGN-008 ~ OGN-024, OGN-043 ~ OGN-065, OGN-083 ~ OGN-088, OGN-090 ~ OGN-106, OGN-124 ~ OGN-125, OGN-127 ~ OGN-147, OGN-165, OGN-167 ~ OGN-188, OGN-206 ~ OGN-213, OGN-215 ~ OGN-229, OGN-275 ~ OGN-298) */
+/* Holographic Foil Badge */
 .foil-badge {
   position: absolute;
   top: 10px;
@@ -555,7 +557,7 @@ body::before {
   box-shadow: 0 6px 18px rgba(20, 33, 61, 0.12), 0 0 0 1px rgba(255, 224, 130, 0.35);
 }
 
-/* Alternate Art Card Theme (OGN-007A ~ OGN-246A) */
+/* Alternate Art Card Theme */
 .card.alt-art {
   background: linear-gradient(160deg, #fff8c5 0%, #ffe678 52%, #ffd13b 100%);
   border: 1.5px solid #d49615;
@@ -616,7 +618,7 @@ body::before {
   top: 42px;
 }
 
-/* Over-Number Card Theme (OGN-299 ~ OGN-310) */
+/* Over-Number Card Theme */
 .card.over-number {
   background: linear-gradient(160deg, #5c0d18 0%, #991b2b 52%, #6d101d 100%);
   border: 1.5px solid #ff6b6b;
@@ -687,7 +689,7 @@ body::before {
   top: 74px;
 }
 
-/* Signature Card Theme (OGN-300S) */
+/* Signature Card Theme */
 .card.signature {
   background: linear-gradient(160deg, #0b0d12 0%, #171a22 52%, #090a0e 100%);
   border: 1.5px solid #e6b84c;
@@ -770,7 +772,7 @@ body::before {
   top: 106px;
 }
 
-/* Rare Card Theme (OGN-025 ~ OGN-041, OGN-066 ~ OGN-082, OGN-107 ~ OGN-123, OGN-148 ~ OGN-164, OGN-189 ~ OGN-205, OGN-230 ~ OGN-270) */
+/* Rare Card Theme */
 .card.rare {
   background: linear-gradient(160deg, #3b1366 0%, #6d28d9 52%, #4c1d95 100%);
   border: 1.5px solid #c084fc;
@@ -1043,6 +1045,7 @@ body::before {
   align-items: center;
   justify-content: center;
   gap: 7px;
+  touch-action: manipulation;
 }
 .add:disabled { opacity: 0.45; cursor: default; }
 .add-count-badge {
@@ -1108,6 +1111,7 @@ footer {
   color: var(--brass-ink);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
   cursor: pointer;
+  pointer-events: auto;
   transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
 }
 .fab.is-empty {
@@ -1159,6 +1163,7 @@ footer {
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+  pointer-events: none;
 }
 .fab-wrap .fab {
   position: static;
@@ -1174,6 +1179,7 @@ footer {
   padding: 0 14px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
   cursor: pointer;
+  pointer-events: auto;
   transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 .cart-preview-btn:hover {
@@ -1195,12 +1201,14 @@ footer {
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.06);
   overflow: hidden;
   opacity: 0;
+  visibility: hidden;
   transform: translateY(12px) scale(0.97);
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1.15, 0.36, 1);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1.15, 0.36, 1), visibility 0.2s ease;
 }
 .cart-popup.is-open {
   opacity: 1;
+  visibility: visible;
   transform: translateY(0) scale(1);
   pointer-events: auto;
 }
@@ -1617,7 +1625,7 @@ var OGN_BASE_NAMES = {
   308:"빅토르 - 아케인의 전령관",309:"미스 포츈 - 현상금 사냥꾼",310:"세트 - 우두머리"
 };
 
-/* ogn-cards (2).json 전체 353장 카탈로그 (OGN-001 ~ OGN-310S, 변형 A/S 및 OGN-263A 오버라이드 포함) */
+/* ogn-cards (2).json 전체 353장 카탈로그 */
 var JSON_CARDS = (function() {
   var ALT_NUMS = [7,27,30,39,41,42,66,76,78,79,89,112,117,119,121,126,151,158,162,164,166,193,197,202,205,214,238,240,243,246,263];
   var SIG_NUMS = [299,300,301,302,303,304,305,306,307,308,309,310];
@@ -1660,7 +1668,7 @@ var JSON_CARDS = (function() {
   return list;
 })();
 
-var SOLD = ["OGN-308"]; // 판매 완료 카드 번호 목록 (필요 시 "OGN-001" 형태로 추가)
+var SOLD = ["OGN-308", "OGN-095", "OGN-103", "OGN-093"];
 var EXCLUDED_CARDS = new Set([
   "OGN-263A",
   "OGN-007",
@@ -1680,91 +1688,89 @@ function isExcludedCard(no) {
 }
 
 var RUNE_PRICE_OVERRIDES = {
-  "OGN-007A": 6500, // 분노 룬
-  "OGN-042A": 6500, // 평정 룬
-  "OGN-089A": 6500, // 정신 룬
-  "OGN-126A": 6500, // 신체 룬
-  "OGN-166A": 6500, // 혼돈 룬
-  "OGN-214A": 6500  // 질서 룬
+  "OGN-007A": 6500,
+  "OGN-042A": 6500,
+  "OGN-089A": 6500,
+  "OGN-126A": 6500,
+  "OGN-166A": 6500,
+  "OGN-214A": 6500
 };
 
-var RARE_CREST_PRICE = 6000; // 레어/서사 카테고리 문장 카드 가격
+var RARE_CREST_PRICE = 6000;
 
-// 개별 카드 가격 예외 (카테고리 기본가/룬 예외보다 우선 적용)
 var PRICE_OVERRIDES = {
-  "OGN-024": 1200,  // 공허추적자 (포일)
-  "OGN-029": 1500,  // 유성 (레어/서사)
-  "OGN-037": 1000,  // 불멸의 불사조 (레어/서사)
-  "OGN-038": 1500,  // 지옥불 카드레그린 (레어/서사)
-  "OGN-039": 23000, // 카이사 - 생존자 (레어/서사)
-  "OGN-039A": 25000, // 카이사 - 생존자 (대체일러스트)
-  "OGN-043": 1300,  // 매혹 (포일)
-  "OGN-045": 1500,  // 반항 (포일)
-  "OGN-056": 1000,  // 적응형 기기 (포일)
-  "OGN-058": 2000,  // 규율 (포일)
-  "OGN-064": 1000,  // 바람 장막 (포일)
-  "OGN-077": 1500,  // 존야의 모래시계
-  "OGN-078": 1000,  // 리 신 - 고행
-  "OGN-079": 1000,  // 레오나 - 신봉자
-  "OGN-080": 1000,  // 신비한 전환
-  "OGN-082": 8000,  // 하얀불꽃 수호자
-  "OGN-087": 1000,  // 설교하는 요들 (포일)
-  "OGN-093": 1000,  // 연막탄 (포일)
-  "OGN-095": 1000,  // 마비 (포일)
-  "OGN-096": 1200,  // 감시하는 보초 (포일)
-  "OGN-104": 2000,  // 후퇴 (포일)
-  "OGN-105": 1500,  // 특이점 (포일)
-  "OGN-106": 1500,  // 정령 어머니 (포일)
-  "OGN-116": 10000, // 꼬리 천 개 주시자
-  "OGN-119": 1000,  // 아리 - 호기심
-  "OGN-121": 1000,  // 티모 - 전략가
-  "OGN-122": 23000, // 시간 왜곡
-  "OGN-123": 6000,  // 통제되지 않은 힘
-  "OGN-156": 1000,  // 파괴 공작
-  "OGN-160": 22000, // 눈부신 오로라
-  "OGN-161": 12000, // 죽음꽃 포식자
-  "OGN-162": 1000,  // 미스 포츈 - 선장
-  "OGN-164": 3000,  // 세트 - 싸움꾼 (레어/서사)
-  "OGN-164A": 4000,  // 세트 - 싸움꾼 (대체일러스트)
-  "OGN-173": 1300,  // 바람을 타고 (포일)
-  "OGN-183": 1000,  // 속임수 덱 (포일)
-  "OGN-199": 1500,  // 파도전환자
-  "OGN-201": 6000,  // 시간선 뒤집기
-  "OGN-202": 1000,  // 징크스 - 반항아
-  "OGN-203": 1000,  // 지배
-  "OGN-205": 1000,  // 야스오 - 바람을 타는 자
-  "OGN-213": 1200,  // 숨겨진 칼날 (포일)
-  "OGN-224": 2000,  // 인양 (포일)
-  "OGN-242": 6000,  // 미끼 갈고리
-  "OGN-243": 1000,  // 다리우스 - 처형자
-  "OGN-244": 1500,  // 신성한 심판
-  "OGN-248": 8000,  // 이케시아 폭우
-  "OGN-250": 1500,  // 폭풍을 부르는 자
-  "OGN-252": 2000,  // 초강력 초토화 로켓!
-  "OGN-254": 1000,  // 녹서스의 단두대
-  "OGN-256": 1000,  // 여우불
-  "OGN-258": 1000,  // 용의 분노
-  "OGN-260": 1000,  // 최후의 숨결
-  "OGN-262": 1500,  // 천공의 검
-  "OGN-264": 1000,  // 유격 전투
-  "OGN-266": 1000,  // 힘의 흡수
-  "OGN-268": 3000,  // 쌍권총 난사
-  "OGN-270": 2500,  // 대미 장식
-  "OGN-299": 55000, // 카이사 - 공허의 딸 (오버넘버)
-  "OGN-300": 20000, // 볼리베어 - 무자비한 폭풍 (오버넘버)
-  "OGN-301": 20000, // 징크스 - 난폭한 말괄량이 (오버넘버)
-  "OGN-302": 20000, // 다리우스 - 녹서스의 실력자 (오버넘버)
-  "OGN-303": 65000, // 아리 - 구미호 (오버넘버)
-  "OGN-304": 20000, // 리 신 - 눈먼 수도승 (오버넘버)
-  "OGN-305": 20000, // 야스오 - 용서받지 못한 자 (오버넘버)
-  "OGN-306": 20000, // 레오나 - 여명의 빛 (오버넘버)
-  "OGN-307": 25000, // 티모 - 날쌘 정찰병 (오버넘버)
-  "OGN-308": 35000, // 빅토르 - 아케인의 전령관 (오버넘버) -> 미스 포츈 매핑 확인 필요 시 번호 조정
-  "OGN-309": 35000, // 미스 포츈 - 현상금 사냥꾼 (오버넘버)
-  "OGN-310": 30000  // 세트 - 우두머리 (오버넘버)
+  "OGN-024": 1200,
+  "OGN-029": 1500,
+  "OGN-037": 1000,
+  "OGN-038": 1500,
+  "OGN-039": 23000,
+  "OGN-039A": 25000,
+  "OGN-043": 1300,
+  "OGN-045": 1500,
+  "OGN-056": 1000,
+  "OGN-058": 2000,
+  "OGN-064": 1000,
+  "OGN-077": 1500,
+  "OGN-078": 1000,
+  "OGN-079": 1000,
+  "OGN-080": 1000,
+  "OGN-082": 8000,
+  "OGN-087": 1000,
+  "OGN-093": 1000,
+  "OGN-095": 1000,
+  "OGN-096": 1200,
+  "OGN-104": 2000,
+  "OGN-105": 1500,
+  "OGN-106": 1500,
+  "OGN-116": 10000,
+  "OGN-119": 1000,
+  "OGN-121": 1000,
+  "OGN-122": 23000,
+  "OGN-123": 6000,
+  "OGN-156": 1000,
+  "OGN-160": 22000,
+  "OGN-161": 12000,
+  "OGN-162": 1000,
+  "OGN-164": 3000,
+  "OGN-164A": 4000,
+  "OGN-173": 1300,
+  "OGN-183": 1000,
+  "OGN-199": 1500,
+  "OGN-201": 6000,
+  "OGN-202": 1000,
+  "OGN-203": 1000,
+  "OGN-205": 1000,
+  "OGN-213": 1200,
+  "OGN-224": 2000,
+  "OGN-242": 6000,
+  "OGN-243": 1000,
+  "OGN-244": 1500,
+  "OGN-248": 8000,
+  "OGN-250": 1500,
+  "OGN-252": 2000,
+  "OGN-254": 1000,
+  "OGN-256": 1000,
+  "OGN-258": 1000,
+  "OGN-260": 1000,
+  "OGN-262": 1500,
+  "OGN-264": 1000,
+  "OGN-266": 1000,
+  "OGN-268": 3000,
+  "OGN-270": 2500,
+  "OGN-299": 55000,
+  "OGN-300": 20000,
+  "OGN-301": 20000,
+  "OGN-302": 20000,
+  "OGN-303": 65000,
+  "OGN-304": 20000,
+  "OGN-305": 20000,
+  "OGN-306": 20000,
+  "OGN-307": 25000,
+  "OGN-308": 35000,
+  "OGN-309": 35000,
+  "OGN-310": 30000
 };
 
-// 카테고리별 기본 가격 (원 단위, 0이면 "가격 문의"로 표시)
 var CATEGORY_PRICES = {
   "포일": 700,
   "레어/서사": 500,
@@ -1784,36 +1790,10 @@ function rarityAndPrice(id, num) {
 }
 
 var ALT_ART_CARDS = new Set([
-  "OGN-007A",
-  "OGN-027A",
-  "OGN-030A",
-  "OGN-039A",
-  "OGN-041A",
-  "OGN-042A",
-  "OGN-066A",
-  "OGN-076A",
-  "OGN-078A",
-  "OGN-079A",
-  "OGN-089A",
-  "OGN-112A",
-  "OGN-117A",
-  "OGN-119A",
-  "OGN-121A",
-  "OGN-126A",
-  "OGN-151A",
-  "OGN-158A",
-  "OGN-162A",
-  "OGN-164A",
-  "OGN-166A",
-  "OGN-193A",
-  "OGN-197A",
-  "OGN-202A",
-  "OGN-205A",
-  "OGN-214A",
-  "OGN-238A",
-  "OGN-240A",
-  "OGN-243A",
-  "OGN-246A"
+  "OGN-007A","OGN-027A","OGN-030A","OGN-039A","OGN-041A","OGN-042A","OGN-066A","OGN-076A",
+  "OGN-078A","OGN-079A","OGN-089A","OGN-112A","OGN-117A","OGN-119A","OGN-121A","OGN-126A",
+  "OGN-151A","OGN-158A","OGN-162A","OGN-164A","OGN-166A","OGN-193A","OGN-197A","OGN-202A",
+  "OGN-205A","OGN-214A","OGN-238A","OGN-240A","OGN-243A","OGN-246A"
 ]);
 
 function isAltArtCard(no) {
@@ -1821,18 +1801,8 @@ function isAltArtCard(no) {
 }
 
 var OVER_NUMBER_CARDS = new Set([
-  "OGN-299",
-  "OGN-300",
-  "OGN-301",
-  "OGN-302",
-  "OGN-303",
-  "OGN-304",
-  "OGN-305",
-  "OGN-306",
-  "OGN-307",
-  "OGN-308",
-  "OGN-309",
-  "OGN-310"
+  "OGN-299","OGN-300","OGN-301","OGN-302","OGN-303","OGN-304",
+  "OGN-305","OGN-306","OGN-307","OGN-308","OGN-309","OGN-310"
 ]);
 
 function isOverNumberCard(no) {
@@ -1840,18 +1810,8 @@ function isOverNumberCard(no) {
 }
 
 var SIGNATURE_CARDS = new Set([
-  "OGN-299S",
-  "OGN-300S",
-  "OGN-301S",
-  "OGN-302S",
-  "OGN-303S",
-  "OGN-304S",
-  "OGN-305S",
-  "OGN-306S",
-  "OGN-307S",
-  "OGN-308S",
-  "OGN-309S",
-  "OGN-310S"
+  "OGN-299S","OGN-300S","OGN-301S","OGN-302S","OGN-303S","OGN-304S",
+  "OGN-305S","OGN-306S","OGN-307S","OGN-308S","OGN-309S","OGN-310S"
 ]);
 
 function isSignatureCard(no) {
@@ -1859,132 +1819,19 @@ function isSignatureCard(no) {
 }
 
 var RARE_CARDS = new Set([
-  "OGN-025",
-  "OGN-026",
-  "OGN-027",
-  "OGN-028",
-  "OGN-029",
-  "OGN-030",
-  "OGN-031",
-  "OGN-032",
-  "OGN-033",
-  "OGN-034",
-  "OGN-035",
-  "OGN-036",
-  "OGN-037",
-  "OGN-038",
-  "OGN-039",
-  "OGN-040",
-  "OGN-041",
-  "OGN-066",
-  "OGN-067",
-  "OGN-068",
-  "OGN-069",
-  "OGN-070",
-  "OGN-071",
-  "OGN-072",
-  "OGN-073",
-  "OGN-074",
-  "OGN-075",
-  "OGN-076",
-  "OGN-077",
-  "OGN-078",
-  "OGN-079",
-  "OGN-080",
-  "OGN-081",
-  "OGN-082",
-  "OGN-107",
-  "OGN-108",
-  "OGN-109",
-  "OGN-110",
-  "OGN-111",
-  "OGN-112",
-  "OGN-113",
-  "OGN-114",
-  "OGN-115",
-  "OGN-116",
-  "OGN-117",
-  "OGN-118",
-  "OGN-119",
-  "OGN-120",
-  "OGN-121",
-  "OGN-122",
-  "OGN-123",
-  "OGN-148",
-  "OGN-149",
-  "OGN-150",
-  "OGN-151",
-  "OGN-152",
-  "OGN-153",
-  "OGN-154",
-  "OGN-155",
-  "OGN-156",
-  "OGN-157",
-  "OGN-158",
-  "OGN-159",
-  "OGN-160",
-  "OGN-161",
-  "OGN-162",
-  "OGN-163",
-  "OGN-164",
-  "OGN-189",
-  "OGN-190",
-  "OGN-191",
-  "OGN-192",
-  "OGN-193",
-  "OGN-194",
-  "OGN-195",
-  "OGN-196",
-  "OGN-197",
-  "OGN-198",
-  "OGN-199",
-  "OGN-200",
-  "OGN-201",
-  "OGN-202",
-  "OGN-203",
-  "OGN-204",
-  "OGN-205",
-  "OGN-230",
-  "OGN-231",
-  "OGN-232",
-  "OGN-233",
-  "OGN-234",
-  "OGN-235",
-  "OGN-236",
-  "OGN-237",
-  "OGN-238",
-  "OGN-239",
-  "OGN-240",
-  "OGN-241",
-  "OGN-242",
-  "OGN-243",
-  "OGN-244",
-  "OGN-245",
-  "OGN-246",
-  "OGN-247",
-  "OGN-248",
-  "OGN-249",
-  "OGN-250",
-  "OGN-251",
-  "OGN-252",
-  "OGN-253",
-  "OGN-254",
-  "OGN-255",
-  "OGN-256",
-  "OGN-257",
-  "OGN-258",
-  "OGN-259",
-  "OGN-260",
-  "OGN-261",
-  "OGN-262",
-  "OGN-263",
-  "OGN-264",
-  "OGN-265",
-  "OGN-266",
-  "OGN-267",
-  "OGN-268",
-  "OGN-269",
-  "OGN-270"
+  "OGN-025","OGN-026","OGN-027","OGN-028","OGN-029","OGN-030","OGN-031","OGN-032","OGN-033","OGN-034",
+  "OGN-035","OGN-036","OGN-037","OGN-038","OGN-039","OGN-040","OGN-041","OGN-066","OGN-067","OGN-068",
+  "OGN-069","OGN-070","OGN-071","OGN-072","OGN-073","OGN-074","OGN-075","OGN-076","OGN-077","OGN-078",
+  "OGN-079","OGN-080","OGN-081","OGN-082","OGN-107","OGN-108","OGN-109","OGN-110","OGN-111","OGN-112",
+  "OGN-113","OGN-114","OGN-115","OGN-116","OGN-117","OGN-118","OGN-119","OGN-120","OGN-121","OGN-122",
+  "OGN-123","OGN-148","OGN-149","OGN-150","OGN-151","OGN-152","OGN-153","OGN-154","OGN-155","OGN-156",
+  "OGN-157","OGN-158","OGN-159","OGN-160","OGN-161","OGN-162","OGN-163","OGN-164","OGN-189","OGN-190",
+  "OGN-191","OGN-192","OGN-193","OGN-194","OGN-195","OGN-196","OGN-197","OGN-198","OGN-199","OGN-200",
+  "OGN-201","OGN-202","OGN-203","OGN-204","OGN-205","OGN-230","OGN-231","OGN-232","OGN-233","OGN-234",
+  "OGN-235","OGN-236","OGN-237","OGN-238","OGN-239","OGN-240","OGN-241","OGN-242","OGN-243","OGN-244",
+  "OGN-245","OGN-246","OGN-247","OGN-248","OGN-249","OGN-250","OGN-251","OGN-252","OGN-253","OGN-254",
+  "OGN-255","OGN-256","OGN-257","OGN-258","OGN-259","OGN-260","OGN-261","OGN-262","OGN-263","OGN-264",
+  "OGN-265","OGN-266","OGN-267","OGN-268","OGN-269","OGN-270"
 ]);
 
 function isRareCard(no) {
@@ -2059,15 +1906,11 @@ CARDS.sort(function(x, y) {
   return a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0);
 });
 
-/* 외부 이미지 URL 맵 (로드 실패 시 SVG+CSS 플레이스홀더로 자동 대체) */
 var IMG = {};
 CARDS.forEach(function(c) {
   if (c.image) IMG[c.no] = c.image;
 });
 
-/* ===== DOM 참조 & 공통 유틸 ===== */
-var dom = document.getElementById("dom");
-var rar = document.getElementById("rar");
 var grid = document.getElementById("grid");
 var q = document.getElementById("q");
 var sort = document.getElementById("sort");
@@ -2087,7 +1930,6 @@ function esc(s) {
   });
 }
 
-/* 토스트 타이머 중복 방지 */
 var toastTimer = null;
 function show(m) {
   toast.textContent = m;
@@ -2099,7 +1941,6 @@ function show(m) {
   }, 1800);
 }
 
-/* 샌드박스 환경에서도 동작하는 안전한 클립보드 복사 */
 function copyText(text) {
   try {
     var ta = document.createElement("textarea");
@@ -2118,30 +1959,6 @@ function copyText(text) {
   return Promise.reject(new Error("copy failed"));
 }
 
-/* 이미지 실패 시 표시할 SVG + CSS 플레이스홀더 */
-function fallbackMarkup(no, name, domName) {
-  return '<div class="art-fallback">' +
-    '<svg class="fb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
-      '<rect x="4" y="2.5" width="16" height="19" rx="2.5"></rect>' +
-      '<path d="M8 8.5h8M8 12.5h8M8 16.5h4.5"></path>' +
-    '</svg>' +
-    '<span class="fb-no">' + esc(no) + '</span>' +
-    '<span class="fb-name">' + esc(name) + '</span>' +
-    '<span class="fb-dom">' + esc(domName) + '</span>' +
-  '</div>';
-}
-
-window.handleArtError = function(imgEl) {
-  var wrap = imgEl.parentNode;
-  if (!wrap) return;
-  wrap.innerHTML = fallbackMarkup(
-    imgEl.getAttribute("data-no") || "",
-    imgEl.getAttribute("data-name") || "",
-    imgEl.getAttribute("data-dom") || ""
-  );
-};
-
-/* 스크롤 시 스티키 필터 바 그림자 */
 function updateBarShadow() {
   if (window.scrollY > 120) {
     filterBar.classList.add("scrolled");
@@ -2151,7 +1968,6 @@ function updateBarShadow() {
 }
 window.addEventListener("scroll", updateBarShadow, { passive: true });
 
-/* ===== 카드 렌더링 ===== */
 var CLICK_KEY = "deksource-card-clicks";
 var POPULAR_MIN_CLICKS = 3;
 var cardClicks = {};
@@ -2317,7 +2133,7 @@ groupToggle.addEventListener("click", function() {
 });
 
 if (sort) sort.addEventListener("change", render);
-/* 카드 수량 스테퍼 (1 ~ 99) 및 인기 클릭 추적 */
+
 grid.addEventListener("click", function(e) {
   var cardEl = e.target.closest(".card[data-no]");
   if (cardEl && !e.target.closest(".qty-btn")) {
@@ -2522,7 +2338,7 @@ updateBarShadow();
     var lines = Object.keys(cart).map(function(n) {
       var c = by[n];
       var priceLabel = c.price ? won(c.price * cart[n]) : "가격 문의";
-      return n + " " + c.name + " x" + cart[k] + " (" + priceLabel + ")";
+      return n + " " + c.name + " x" + cart[n] + " (" + priceLabel + ")";
     });
     return [
       "구매 문의드립니다.",
@@ -2559,15 +2375,6 @@ updateBarShadow();
       openChatWindow();
     });
     if (sourceEl) sourceEl.setAttribute("href", KAKAO_URL);
-  }
-
-  function buildOrderMessage() {
-    var lines = Object.keys(cart).map(function(n) {
-      var c = by[n];
-      var priceLabel = c.price ? won(c.price * cart[n]) : "가격 문의";
-      return n + " " + c.name + " x" + cart[n] + " (" + priceLabel + ")";
-    });
-    return "구매 문의드립니다.\n" + lines.join("\n") + "\n" + sum().text;
   }
 
   function draw() {
@@ -2656,6 +2463,14 @@ updateBarShadow();
       copyAndOpenKakao(popupKakaoOrder);
     });
   }
+  previewToggleBtn.addEventListener("click", function() {
+    if (popup.classList.contains("is-open")) {
+      clearPopupTimer();
+      popup.classList.remove("is-open");
+    } else {
+      openPopup("", false);
+    }
+  });
 
   fab.addEventListener("click", function() {
     clearPopupTimer();
