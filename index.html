@@ -8,30 +8,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0b101b;
-  --surface: #141d30;
-  --ink: #edf2fb;
-  --muted: #93a3bd;
-  --line: #25334d;
-  --brass: #d7a54e;
-  --brass-ink: #171104;
-  --ph: #1b273d;
-  color-scheme: dark;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #162033;
+  --muted: #5a6a85;
+  --line: #d8e0ed;
+  --brass: #c9922e;
+  --brass-ink: #ffffff;
+  --ph: #edf1f7;
+  color-scheme: light;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #090d16;
-    --surface: #121a2b;
-    --ink: #edf2fb;
-    --muted: #93a3bd;
-    --line: #22304a;
-    --brass: #dfb059;
-    --brass-ink: #161003;
-    --ph: #192439;
-    color-scheme: dark;
+  :root:not([data-theme="dark"]) {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --ink: #162033;
+    --muted: #5a6a85;
+    --line: #d8e0ed;
+    --brass: #c9922e;
+    --brass-ink: #ffffff;
+    --ph: #edf1f7;
+    color-scheme: light;
   }
 }
 :root[data-theme="dark"] {
@@ -64,16 +64,16 @@ header {
   position: relative;
   margin-top: 22px;
   padding: 44px 36px 36px;
-  border: 1px solid rgba(215, 165, 78, 0.34);
+  border: 1px solid rgba(201, 146, 46, 0.35);
   border-radius: 22px;
-  color: #f5f7fc;
+  color: #162033;
   background:
-    radial-gradient(110% 120% at 95% 0%, rgba(120, 156, 212, 0.24) 0%, transparent 56%),
-    radial-gradient(80% 90% at 0% 100%, rgba(215, 165, 78, 0.14) 0%, transparent 60%),
-    linear-gradient(160deg, #162442 0%, #0e1629 100%);
+    radial-gradient(110% 120% at 95% 0%, rgba(186, 210, 245, 0.55) 0%, transparent 56%),
+    radial-gradient(80% 90% at 0% 100%, rgba(235, 196, 115, 0.25) 0%, transparent 60%),
+    linear-gradient(160deg, #ffffff 0%, #edf2fb 100%);
   box-shadow:
-    0 24px 54px -26px rgba(8, 13, 25, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 20px 44px -24px rgba(22, 32, 51, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   overflow: hidden;
 }
 header::before {
@@ -116,9 +116,9 @@ header::before {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #f3d285;
-  background: rgba(215, 165, 78, 0.12);
-  border: 1px solid rgba(215, 165, 78, 0.34);
+  color: #8f6019;
+  background: rgba(201, 146, 46, 0.12);
+  border: 1px solid rgba(201, 146, 46, 0.34);
 }
 h1 {
   font: 900 clamp(30px, 5.6vw, 48px)/1.12 "Noto Serif KR", serif;
@@ -151,7 +151,7 @@ header h1::after {
 .header-hours {
   margin: 0;
   font-size: 13px;
-  color: rgba(218, 227, 242, 0.85);
+  color: #4a5a75;
   letter-spacing: 0.01em;
 }
 .hours-badge {
@@ -162,10 +162,10 @@ header h1::after {
   gap: 6px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(215, 165, 78, 0.18), rgba(14, 22, 41, 0.9) 58%, rgba(215, 165, 78, 0.12));
-  border: 1px solid rgba(243, 210, 133, 0.48);
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  color: #f4f6fb;
+  background: linear-gradient(135deg, #fff8e6, #ffffff 58%, #fdf3d7);
+  border: 1px solid rgba(201, 146, 46, 0.48);
+  box-shadow: 0 6px 16px -10px rgba(22, 32, 51, 0.18);
+  color: #162033;
   font-size: 13px;
   font-weight: 500;
   overflow: hidden;
@@ -180,10 +180,9 @@ header h1::after {
   animation: hoursShimmer 3.2s ease-in-out infinite;
 }
 .hours-time {
-  color: #ffe082;
+  color: #a66f06;
   font-weight: 700;
   letter-spacing: 0.02em;
-  text-shadow: 0 0 10px rgba(255, 213, 79, 0.45);
 }
 @keyframes hoursShimmer {
   0% { transform: translateX(-140%); }
@@ -198,10 +197,10 @@ header h1::after {
   margin: 0;
   padding: 6px 13px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d8e0ed;
   font-size: 12px;
-  color: rgba(232, 239, 250, 0.92);
+  color: #33435e;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
 }
@@ -220,8 +219,8 @@ header h1::after {
   border-radius: 50%;
 }
 .status-badge.is-open {
-  background: rgba(34, 197, 94, 0.18);
-  color: #86efac;
+  background: rgba(34, 197, 94, 0.14);
+  color: #15803d;
   border: 1px solid rgba(34, 197, 94, 0.35);
 }
 .status-badge.is-open .status-dot {
@@ -235,8 +234,8 @@ header h1::after {
   100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 .status-badge.is-closed {
-  background: rgba(245, 158, 11, 0.16);
-  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
   border: 1px solid rgba(245, 158, 11, 0.35);
 }
 .status-badge.is-closed .status-dot {
@@ -258,15 +257,11 @@ header h1::after {
   margin: 0;
   padding: 16px 18px 16px 20px;
   border-radius: 16px;
-  background:
-    linear-gradient(135deg, rgba(230, 190, 106, 0.16) 0%, rgba(16, 25, 46, 0.88) 42%, rgba(9, 14, 27, 0.94) 100%);
-  border: 1.5px solid rgba(255, 220, 138, 0.56);
-  box-shadow:
-    0 12px 26px -14px rgba(0, 0, 0, 0.72),
-    0 0 18px rgba(215, 165, 78, 0.16),
-    inset 0 1px 0 rgba(255, 248, 220, 0.2);
+  background: linear-gradient(135deg, #fffdf7 0%, #ffffff 50%, #f7f9fc 100%);
+  border: 1.5px solid rgba(201, 146, 46, 0.42);
+  box-shadow: 0 10px 24px -16px rgba(22, 32, 51, 0.2);
   font-size: 13.5px;
-  color: #f6f8fd;
+  color: #24324a;
   line-height: 1.62;
   overflow: hidden;
 }
@@ -301,7 +296,7 @@ header h1::after {
 }
 .shipping-notice-line + .shipping-notice-line {
   margin-top: 2px;
-  color: #ffe39b;
+  color: #9a6700;
   font-weight: 600;
 }
 /* Sticky Filter Bar */
@@ -948,6 +943,19 @@ body::before {
   gap: 6px;
   flex-wrap: wrap;
 }
+.popular-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff7ed;
+  background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+  border: 1px solid rgba(254, 215, 170, 0.7);
+  box-shadow: 0 2px 10px rgba(234, 88, 12, 0.45);
+}
 .in-cart-badge {
   display: inline-flex;
   align-items: center;
@@ -1031,8 +1039,28 @@ body::before {
   background: var(--ink);
   color: var(--bg);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
 }
 .add:disabled { opacity: 0.45; cursor: default; }
+.add-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fee500;
+  color: #191919;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
 .bar *:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
 
@@ -2107,8 +2135,39 @@ function updateBarShadow() {
 window.addEventListener("scroll", updateBarShadow, { passive: true });
 
 /* ===== 카드 렌더링 ===== */
+var CLICK_KEY = "deksource-card-clicks";
+var POPULAR_MIN_CLICKS = 3;
+var cardClicks = {};
+try {
+  cardClicks = JSON.parse(localStorage.getItem(CLICK_KEY)) || {};
+} catch (err) {
+  cardClicks = {};
+}
+
+function recordCardClick(no) {
+  var id = String(no || "").toUpperCase();
+  if (!id) return;
+  cardClicks[id] = (cardClicks[id] || 0) + 1;
+  try { localStorage.setItem(CLICK_KEY, JSON.stringify(cardClicks)); } catch (err) {}
+  var cardEl = grid.querySelector('.card[data-no="' + id + '"]');
+  if (!cardEl) return;
+  var slot = cardEl.querySelector(".card-status-row");
+  if (!slot) return;
+  var badge = slot.querySelector(".popular-badge");
+  if (cardClicks[id] >= POPULAR_MIN_CLICKS) {
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.className = "popular-badge";
+      badge.setAttribute("aria-label", "인기 상품");
+      slot.insertBefore(badge, slot.firstChild);
+    }
+    badge.textContent = "🔥 인기 (" + cardClicks[id] + ")";
+  }
+}
+
 function buildCardMarkup(c) {
   var inCartQty = (window.__CART_QTY && window.__CART_QTY[c.no]) || 0;
+  var clickCount = cardClicks[c.no] || 0;
   var foil = isFoilCard(c.no);
   var altArt = isAltArtCard(c.no);
   var overNumber = isOverNumberCard(c.no);
@@ -2139,8 +2198,8 @@ function buildCardMarkup(c) {
     (foil ? '<span class="foil-badge" aria-label="포일">포일</span>' : '') +
     '<div class="info">' +
       '<div class="card-status-row">' +
+        (clickCount >= POPULAR_MIN_CLICKS ? '<span class="popular-badge" aria-label="인기 상품">🔥 인기 (' + clickCount + ')</span>' : '') +
         (c.sold ? '<span class="sold">판매 완료</span>' : '') +
-        (inCartQty > 0 ? '<span class="in-cart-badge">담김 ' + inCartQty + '</span>' : '') +
       '</div>' +
       '<span class="no">' + esc(c.no) + '</span>' +
       '<span class="name">' + esc(c.name) + '</span>' +
@@ -2150,7 +2209,10 @@ function buildCardMarkup(c) {
         '<span class="qty-val" aria-live="polite">1</span>' +
         '<button type="button" class="qty-btn" data-qty-act="plus" aria-label="수량 늘리기"' + (c.sold ? ' disabled' : '') + '>+</button>' +
       '</div>' +
-      '<button type="button" class="add" data-add="' + esc(c.no) + '"' + (c.sold ? ' disabled' : '') + '>장바구니 담기</button>' +
+      '<button type="button" class="add" data-add="' + esc(c.no) + '"' + (c.sold ? ' disabled' : '') + '>' +
+        '<span>장바구니 담기</span>' +
+        (inCartQty > 0 ? '<span class="add-count-badge" aria-label="담긴 수량 ' + inCartQty + '개">' + inCartQty + '</span>' : '') +
+      '</button>' +
     '</div>' +
   '</article>';
 }
@@ -2238,12 +2300,12 @@ groupToggle.addEventListener("click", function() {
 });
 
 if (sort) sort.addEventListener("change", render);
-q.addEventListener("input", render);
-render();
-updateBarShadow();
-
-/* 카드 수량 스테퍼 (1 ~ 99) */
+/* 카드 수량 스테퍼 (1 ~ 99) 및 인기 클릭 추적 */
 grid.addEventListener("click", function(e) {
+  var cardEl = e.target.closest(".card[data-no]");
+  if (cardEl && !e.target.closest(".qty-btn")) {
+    recordCardClick(cardEl.getAttribute("data-no"));
+  }
   var qb = e.target.closest(".qty-btn");
   if (!qb || qb.disabled) return;
   var row = qb.closest(".qty-row");
@@ -2255,6 +2317,10 @@ grid.addEventListener("click", function(e) {
   if (act === "minus" && current > 1) current--;
   valEl.textContent = String(current);
 });
+
+q.addEventListener("input", render);
+render();
+updateBarShadow();
 
 /* ===== 실시간 시계 & 상담 가능 상태 배지 ===== */
 (function() {
@@ -2389,20 +2455,11 @@ grid.addEventListener("click", function(e) {
   function syncCardBadges() {
     grid.querySelectorAll(".card[data-no]").forEach(function(cardEl) {
       var no = cardEl.getAttribute("data-no");
-      var slot = cardEl.querySelector(".card-status-row");
-      if (!slot) return;
+      var addBtn = cardEl.querySelector(".add");
+      if (!addBtn) return;
       var qty = cart[no] || 0;
-      var badge = slot.querySelector(".in-cart-badge");
-      if (qty > 0) {
-        if (!badge) {
-          badge = document.createElement("span");
-          badge.className = "in-cart-badge";
-          slot.appendChild(badge);
-        }
-        badge.textContent = "담김 " + qty;
-      } else if (badge) {
-        badge.remove();
-      }
+      addBtn.innerHTML = '<span>장바구니 담기</span>' +
+        (qty > 0 ? '<span class="add-count-badge" aria-label="담긴 수량 ' + qty + '개">' + qty + '</span>' : '');
     });
   }
 
